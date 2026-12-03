@@ -1,12 +1,12 @@
 {
-  "name": "political-insight-node",
+  "name": "mizan-backend",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.5.0"
   },
-  "description": "PoliticalInsight backend — Node/TypeScript port of the Python/FastAPI backend",
+  "description": "Mizan — resmî kamu verilerini toplayan, işleyen ve sunan analitik API",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "node --import tsx src/index.ts",

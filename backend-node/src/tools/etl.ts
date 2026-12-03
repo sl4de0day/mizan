@@ -1,3 +1,5 @@
+import { pathToFileURL } from 'node:url';
+import { resolve as resolvePath } from 'node:path';
 import { LawEngine, type LawResult } from '../engines/law.js';
 import { MotionEngine, type MotionResult } from '../engines/motion.js';
 import { MinuteEngine } from '../engines/minute.js';
@@ -1344,7 +1346,7 @@ function argBelediye(): string | undefined {
   return i >= 0 ? process.argv[i + 1] : undefined;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolvePath(process.argv[1])).href) {
   const { mode, opts } = parseArgs(process.argv.slice(2));
   const run =
     mode === 'incremental' ? incremental()

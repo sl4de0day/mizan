@@ -22,3 +22,7 @@ node_modules/
 tmp_*
 _tmp_*
 scratch_*
+
+# Yerel çalıştırma logları
+_*.log
+.vite/

@@ -1,3 +1,5 @@
+import { pathToFileURL } from 'node:url';
+import { resolve as resolvePath } from 'node:path';
 import { LawEngine } from '../engines/law.js';
 import { resolveParty, normParti } from '../lib/partyResolve.js';
 import { getDb, imzaKokeniBiliniyorMu, replaceImzalar, replaceTeklifKomisyon, detayCekildiMi, detayCekimIsaretle, type ImzaRow } from '../lib/db.js';
@@ -85,7 +87,7 @@ export async function scrapeImzalar(donem: number = AKTIF_DONEM): Promise<{ yazi
   return { yazildi: done, bos: empty, atlandi: skipped };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolvePath(process.argv[1])).href) {
   const di = process.argv.indexOf('--donem');
   const donem = di >= 0 && process.argv[di + 1] ? Number(process.argv[di + 1]) : AKTIF_DONEM;
   if (!Number.isFinite(donem) || donem <= 0) { logger.error(`Geçersiz --donem: ${process.argv[di + 1]}`); process.exit(1); }

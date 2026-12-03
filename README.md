@@ -1,370 +1,195 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/banner.png" alt="Mizan — Türkiye siyasetini resmî, doğrulanabilir kaynaklarla tarafsız karşılaştır" width="100%">
+</p>
 
-# Mizan
+<p align="center">
+  <a href="LICENSE"><img alt="Lisans: MIT" src="https://img.shields.io/badge/lisans-MIT-111844?style=flat-square"></a>
+  <img alt="Node 22.5+" src="https://img.shields.io/badge/node-22.5%2B-4b5694?style=flat-square&logo=node.js&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.7-4b5694?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Fastify" src="https://img.shields.io/badge/Fastify-5-4b5694?style=flat-square&logo=fastify&logoColor=white">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-WAL-4b5694?style=flat-square&logo=sqlite&logoColor=white">
+  <img alt="LLM bağımlılığı yok" src="https://img.shields.io/badge/LLM%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1%C4%9F%C4%B1-yok-7288ae?style=flat-square">
+</p>
 
-### Resmî kamu verileri üzerinden yasama faaliyetlerini, siyasi süreçleri ve yerel yönetim kararlarını analiz etmek için geliştirilen açık kaynaklı platform.
-
-</div>
-
----
-
-## **Genel Bakış**
-
-Mizan, Türkiye'deki yasama faaliyetlerini, parlamenter süreçleri ve yerel yönetim kararlarını kamuya açık resmî kaynaklardan elde edilen veriler üzerinden analiz etmek amacıyla geliştirilmiş bir veri gazeteciliği ve kamu denetimi platformudur.
-
-Platform; TBMM, Anayasa Mahkemesi, Resmî Gazete, TÜİK, YSK ve yerel yönetimlerden elde edilen verileri işleyerek doğrulanabilir analitik çıktılar sunar.
-
-Mizan'ın temel yaklaşımı, siyasi süreçleri öznel yorumlardan bağımsız biçimde değerlendirmek ve bütün analitik sonuçları matematiksel kurallar, kanıt zinciri ve katı tarafsızlık ilkeleri çerçevesinde üretmektir.
-
-### **Temel İlkeler**
-
-- **Veri Bütünlüğü** — Analizler kamuya açık resmî kayıtlar üzerinden yürütülür.
-- **Belirlenimci İşleme** — Veri işleme ve konu sınıflandırma süreçlerinde belirlenimci yöntemler kullanılır.
-- **Siyasi Tarafsızlık** — Parti veya siyasi aktörlere özel koşullu analiz mantığına izin verilmez.
-- **Kanıta Dayalı Analiz** — Veri kaynakları arasındaki farklılıklar gizlenmeden açıkça belirtilir.
-- **Tasarım Gereği Gizlilik** — Gereksiz kişisel veriler toplanmaz ve demografik tahminler yapılmaz.
+<p align="center">
+  <a href="https://sl4de0day.github.io/mizan/"><b>Tanıtım sayfası</b></a> ·
+  <a href="#hızlı-başlangıç"><b>Kurulum</b></a> ·
+  <a href="#tarafsızlık-sözleşmesi"><b>Tarafsızlık sözleşmesi</b></a> ·
+  <a href="#api"><b>API</b></a>
+</p>
 
 ---
 
-## **Özellikler**
+**Mizan**, TBMM, Anayasa Mahkemesi, Resmî Gazete, TÜİK, YSK ve belediye meclislerinin yayımladığı resmî kayıtları toplar. Bu kayıtları tek bir veritabanında birleştirir ve şu tür sorulara **kaynağı gösterilmiş sayılarla** cevap verir:
 
-- **Çok Kaynaklı Veri Toplama** — TBMM, AYM, Resmî Gazete, TÜİK, YSK ve yerel yönetimlerden veri toplama.
-- **Yasama Faaliyetlerinin Analizi** — Kanun teklifleri, soru önergeleri, genel kurul tutanakları ve oylama kayıtlarının analizi.
-- **Yerel Yönetim Takibi** — Belediye meclisi kararları ve oylama sonuçlarının incelenmesi.
-- **Belirlenimci Doğal Dil İşleme** — Multinomial Naive Bayes tabanlı, çevrimdışı konu sınıflandırma sistemi.
-- **Oylama Analizi** — Basılmış oylama cetvellerinden parti bazlı oylama dağılımlarının hesaplanması.
-- **İstatistiksel İlişkilendirme** — TÜİK verileri ile kamu ve yasama faaliyetleri arasındaki ilişkilerin incelenmesi.
-- **Kanıt Zinciri** — Farklı resmî kayıtlar arasındaki veri uyuşmazlıklarının tespit edilmesi.
-- **Etkileşimli Gösterge Paneli** — SVG tabanlı grafikler ve analitik veri tabloları.
-- **Güvenlik Denetimleri** — SSRF koruması, istek sınırlama ve devre kesici mekanizmaları.
+> *Bir vekil nasıl oy verdi?* · *Hangi parti hangi konuda kaç teklif verdi?* · *Bir kanun teklifi kimin imzasıyla nereye kadar ilerledi?*
 
----
+Mizan yorum yapmaz. Ürettiği her cümle, testlerle zorunlu tutulan bir **tarafsızlık sözleşmesine** uyar. Veri yetersiz olduğunda tahmin üretmez, bilerek susar.
 
-## **Veri Kaynakları**
+<p align="center">
+  <img src="docs/assets/ekran-kanun.png" alt="Bir kanunun hikâyesi: imzalar, komisyon ve Genel Kurul" width="88%">
+</p>
 
-Mizan, analizlerini aşağıdaki resmî kamu kaynaklarından elde edilen veriler üzerine kurar.
+## Neler yapabilirsiniz
 
-| Kaynak | Veriler |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Partileri karşılaştırın**<br>
+TBMM kayıtlarından, her partinin gündeminin yüzde kaçını hangi konuya ayırdığını görün. Dönemleri birlikte ya da yan yana inceleyin.
+
+</td>
+<td width="50%" valign="top">
+
+**Bir kanunun hikâyesini izleyin**<br>
+Teklifi kimin verdiğini, kaç imza topladığını ve Genel Kurul'da kimin nasıl oy verdiğini görün. Her halka TBMM kaydına bağlanır.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**Vekilleri inceleyin**<br>
+17–28. dönemlerden 6.156 vekil kaydı. Her vekil için önergeler, konuşmalar, komisyon üyelikleri ve oylama geçmişi.
+
+</td>
+<td valign="top">
+
+**Yerel yönetimi takip edin**<br>
+73 il belediyesinin meclis kararları ve oylama sonuçları tek bir ekranda.
+
+</td>
+</tr>
+</table>
+
+<p align="center">
+  <img src="docs/assets/ekran-karsilastir.png" alt="Partileri karşılaştır" width="49%">
+  <img src="docs/assets/ekran-vekil.png" alt="İl bazında vekillerin oy dağılımı" width="49%">
+</p>
+
+## Veri kaynakları
+
+| Kaynak | Toplanan veri |
 |---|---|
-| **TBMM** | Kanun teklifleri, soru önergeleri, genel kurul tutanakları ve oylama cetvelleri |
-| **AYM** | Norm denetimi ve siyasi parti kapatma kararları |
-| **Resmî Gazete** | Mevzuat ilanları ve resmî yayımlar |
-| **TÜİK** | Sosyo-ekonomik istatistikler ve bültenler |
+| **TBMM** | Kanun teklifleri, soru önergeleri, Genel Kurul tutanakları, basılmış oylama cetvelleri |
+| **Anayasa Mahkemesi** | Norm denetimi ve siyasi parti kapatma kararları |
+| **Resmî Gazete** | Mevzuat ilanları |
+| **TÜİK** | Sosyo-ekonomik istatistik bültenleri |
 | **YSK** | Seçim sonuçları ve sandalye dağılımları |
-| **Yerel Yönetimler** | Belediye meclisi tutanakları ve kararları |
+| **Belediye meclisleri** | 73 ilin meclis tutanakları ve kararları |
 
----
+## Nasıl çalışır
 
-## **Sistem Mimarisi**
-
-Mizan, veri toplama aşamasından kullanıcı arayüzüne kadar katmanlı bir mimari kullanır.
-
-```text
-┌──────────────────────────────────────────────┐
-│                RESMÎ VERİ KAYNAKLARI         │
-│                                              │
-│  TBMM │ AYM │ Resmî Gazete │ TÜİK │ YSK      │
-│              Yerel Yönetimler                │
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-┌──────────────────────────────────────────────┐
-│              GÜVENLİK VE VERİ TOPLAMA        │
-│                                              │
-│  SSRF Koruması │ İstek Sınırlama             │
-│  DNS Doğrulama │ Devre Kesici                │
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-┌──────────────────────────────────────────────┐
-│                 VERİ İŞLEME                  │
-│                                              │
-│  Türkçe Metin Normalleştirme                 │
-│  Anakronizm Koruması                         │
-│  Naive Bayes Sınıflandırması                 │
-│  Belge Tutarlılığı Denetimi                  │
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-┌──────────────────────────────────────────────┐
-│                  VERİ DEPOLAMA               │
-│                                              │
-│  SQLite │ WAL │ İndeksli Tablolar            │
-│  Birleşik Anahtarlar │ Değişmezlik Koruması  │
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-┌──────────────────────────────────────────────┐
-│                  FASTIFY API                 │
-│                                              │
-│  /api/ozet/*                                 │
-│  /api/istatistik/*                           │
-│  /health                                     │
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-┌──────────────────────────────────────────────┐
-│                 WEB ARAYÜZÜ                  │
-│                                              │
-│  HTML5 │ JavaScript ESM │ Vite │ SVG         │
-└──────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    K["Resmî kaynaklar<br/><sub>TBMM · AYM · Resmî Gazete<br/>TÜİK · YSK · belediyeler</sub>"]
+    G["Güvenli toplama<br/><sub>yalnız .gov.tr · SSRF koruması<br/>istek sınırı · devre kesici</sub>"]
+    I["İşleme<br/><sub>Türkçe normalleştirme<br/>Naive Bayes konu sınıflandırma<br/>anakronizm koruması</sub>"]
+    D[("SQLite · WAL<br/><sub>değişmezlik kuralları</sub>")]
+    A["Fastify API<br/><sub>/api/ozet · /api/istatistik<br/>/health (veri tazeliği)</sub>"]
+    T["Arayüz<br/><sub>Vite · ESM · SVG grafikler</sub>"]
+    K --> G --> I --> D --> A --> T
 ```
 
-### **Teknoloji Altyapısı**
+Konu sınıflandırması **çevrimdışı çalışan Multinomial Naive Bayes** modeliyle yapılır. Harici bir LLM'e bağımlılık yoktur. Aynı girdi her zaman aynı sonucu verir. Model yeniden eğitildiğinde, yeni sürüm bir partiyi eskisinden daha fazla kayırıyorsa otomatik olarak reddedilir.
 
-| Bileşen | Teknoloji |
+## Tarafsızlık sözleşmesi
+
+Arayüzde görünen her içgörü cümlesi [`tablo/ortak.js`](tablo/ortak.js) içinde üretilir ve [`tablo/test/icgoru.test.js`](tablo/test/icgoru.test.js) tarafından denetlenir. Bir kural bozulursa testler kırılır.
+
+| Kural | Ne garanti eder |
 |---|---|
-| Çalışma Ortamı | Node.js 22.5+ |
-| Backend Dili | TypeScript 5.7 |
-| API Çatısı | Fastify 5.2 |
-| Veritabanı | Node.js `node:sqlite` |
-| Veritabanı Modu | SQLite WAL |
-| Arayüz | HTML5, CSS, JavaScript ESM |
-| Geliştirme Sunucusu | Vite |
-| Sınıflandırma | Multinomial Naive Bayes |
-| Test Altyapısı | Node.js Test Suite, JSDOM |
+| **T1 · Eşdeğişim** | Verideki iki partinin adı yer değiştirdiğinde, cümlede de birebir yer değiştirir. Hiçbir parti adı koda gömülü değildir. |
+| **T2 · Yön iddiası yok** | Dönemler karşılaştırılırken "arttı", "geriledi" gibi fiiller kullanılmaz. Sayılar çıplak hâlde yan yana konur. |
+| **T3 · Yasaklı kalıplar** | *çünkü, sayesinde, başarılı, tutarsız, maalesef…* gibi nedensellik ve değer yargısı bildiren kalıplar otomatik olarak reddedilir. |
+| **T4 · Suskunluk** | Örneklem güven eşiğinin altındaysa cümle üretilmez ve `null` döner. |
+| **Etiket kapısı** | Bakanlık teyitli konu etiketleri eksikse ilgili analiz yayımlanmaz. |
+| **Kanıt zinciri** | Resmî kayıtlar arasında sayısal bir uyuşmazlık varsa gizlenmez, açıkça gösterilir. |
 
----
+## Hızlı başlangıç
 
-## **Metodoloji ve Tarafsızlık**
-
-Mizan, analitik çıktılarında siyasi tarafsızlığı korumak amacıyla matematiksel ve mekanik olarak doğrulanabilir kurallar uygular.
-
-Platformdaki içgörü cümleleri ve veri kartları, `tablo/ortak.js` içerisinde tanımlanan ve testlerle doğrulanan kurallara tabidir.
-
-| İlke | Kural | Açıklama |
-|---|---|---|
-| **Eşdeğişim Garantisi** | `T1 Equivariance` | A ve B partileri yer değiştirdiğinde çıktı da simetrik olarak yer değiştirmelidir. |
-| **Yasaklı Kalıp Denetimi** | `T3 Neutrality` | Nedensellik, değer yargısı ve karşıtlık bildiren kalıplar otomatik olarak engellenir. |
-| **Yön İddiası Kısıtlaması** | `T2d Directional` | Dönem karşılaştırmalarında yön bildiren ifadeler yerine sayısal veriler kullanılır. |
-| **Suskunluk Sözleşmesi** | `T4 Silence` | Örneklem güven sınırının altında kaldığında sistem tahmin üretmez ve `null` döndürür. |
-| **Kapalı Güvenli Yayınlama** | `Etiket Kapısı` | Gerekli bakanlık teyitli etiketler bulunmadığında ilgili analizler yayımlanmaz. |
-| **Kanıt Zinciri Şeffaflığı** | `Evidence Chain` | Resmî kayıtlar arasında tespit edilen sayısal uyuşmazlıklar açıkça belirtilir. |
-| **Kişisel Veri Minimizasyonu** | `Data Minimization` | Gereksiz kişisel veriler saklanmaz ve demografik tahminler yapılmaz. |
-
-### **Belirlenimci Konu Sınıflandırması**
-
-Mizan, konu sınıflandırma işlemlerinde çevrimdışı çalışan Multinomial Naive Bayes modelini kullanır.
-
-Bu yaklaşımın temel özellikleri:
-
-- Harici LLM servisine bağımlılık bulunmaması.
-- Sınıflandırma işlemlerinin belirlenimci yürütülmesi.
-- Bakanlık muhatabı etiketlerinin kullanılması.
-- LOPO sapma kontrolü.
-- Yayın öncesinde gerekli etiketlerin doğrulanması.
-
----
-
-## **Güvenlik Mimarisi**
-
-Güvenlik, Mizan'ın veri toplama, işleme ve yönetim katmanlarına entegre edilmiştir.
-
-### **SSRF Koruması**
-
-`kaynakIzin.ts` üzerinden yürütülen kaynak doğrulama mekanizması:
-
-- Yalnızca izin verilen resmî `.gov.tr` alan adlarına erişim sağlar.
-- RFC 1918 özel IP bloklarını reddeder.
-- AWS ve GCP metadata servislerine erişimi engeller.
-- Localhost ve izin verilmeyen portları reddeder.
-- DNS sonek manipülasyonlarını kontrol eder.
-- Yönlendirme zincirindeki her adımı yeniden doğrular.
-
-### **Yönetim Erişim Denetimi**
-
-- `ADMIN_TOKEN` tanımlı olmadığında yönetim uç noktaları `503 Service Unavailable` döndürür.
-- Token karşılaştırmaları `crypto.timingSafeEqual` kullanılarak gerçekleştirilir.
-- Yönetim erişimi kapalı güvenli yaklaşımıyla korunur.
-
-### **Veri Sağlığı İzleme**
-
-`/health` uç noktası yalnızca uygulamanın çalışır durumda olup olmadığını değil, yayımlanan verilerin güncelliğini de denetler.
-
-TBMM, Resmî Gazete veya TÜİK verilerinde belirlenen eşiklerin üzerinde bayatlama tespit edildiğinde sistem `ok: false` durumuna geçer.
-
----
-
-## **Proje Dizini**
-
-```text
-.
-├── .gitignore
-├── LICENSE
-├── README.md
-├── deputy_master_list.json
-│
-├── backend-node/
-│   ├── package.json
-│   ├── tsconfig.json
-│   │
-│   ├── src/
-│   │   ├── index.ts
-│   │   ├── engines/
-│   │   │   └── yerelYonetimEk/
-│   │   ├── lib/
-│   │   ├── routes/
-│   │   └── tools/
-│   │
-│   └── test/
-│
-└── tablo/
-    ├── package.json
-    ├── vite.config.js
-    ├── index.html
-    ├── kanun.html
-    ├── parti.html
-    ├── konu.html
-    ├── vekil.html
-    ├── karsilastir.html
-    ├── stil.css
-    ├── ortak.js
-    └── test/
-```
-
-### **Dizin Açıklamaları**
-
-| Dizin / Dosya | Açıklama |
-|---|---|
-| `backend-node/` | Analitik API ve veri işleme motoru |
-| `backend-node/src/engines/` | Kamu kaynaklarından veri toplama motorları |
-| `backend-node/src/lib/` | Veritabanı, HTTP, önbellek, NLP ve güvenlik kütüphaneleri |
-| `backend-node/src/routes/` | API uç noktaları |
-| `backend-node/src/tools/` | ETL, migrasyon ve zamanlanmış veri toplama araçları |
-| `backend-node/test/` | Backend testleri |
-| `tablo/` | Web arayüzü |
-| `tablo/test/` | Arayüz ve tarafsızlık testleri |
-| `deputy_master_list.json` | 1–28. dönem milletvekili ana sicil listesi |
-
----
-
-## **Kurulum ve Çalıştırma**
-
-### **Sistem Gereksinimleri**
-
-- Node.js `v22.5.0` veya üzeri
-- npm `v10.0.0` veya üzeri
-
-Node.js ve npm sürümlerinizi kontrol edin:
+Gereksinim: **Node.js 22.5+**
 
 ```bash
-node --version
-npm --version
-```
-
-### **1. Depoyu Klonlama**
-
-```bash
-git clone <repository-url>
+git clone https://github.com/sl4de0day/mizan.git
 cd mizan
-```
 
-### **2. Backend Servisini Başlatma**
-
-Backend dizinine geçin:
-
-```bash
+# 1) API — http://localhost:8000
 cd backend-node
-```
-
-Bağımlılıkları yükleyin:
-
-```bash
 npm install
-```
-
-Ortam dosyasını isteğe bağlı olarak oluşturun:
-
-```bash
-cp .env.example .env
-```
-
-Geliştirme sunucusunu başlatın:
-
-```bash
+npm run etl -- backfill --donem 28   # ilk veriyi TBMM'den çeker
 npm run dev
-```
 
-Backend varsayılan olarak `8000` portunda çalışır.
-
-### **3. Arayüzü Başlatma**
-
-Yeni bir terminal açın:
-
-```bash
+# 2) Arayüz — http://localhost:5180 (yeni terminalde)
 cd tablo
-```
-
-Bağımlılıkları yükleyin:
-
-```bash
 npm install
-```
-
-Vite geliştirme sunucusunu başlatın:
-
-```bash
 npm run dev
 ```
 
-Arayüze aşağıdaki adres üzerinden erişebilirsiniz:
+Geliştirme ortamında `/api` istekleri otomatik olarak `:8000` portuna yönlendirilir. Tüm ETL modları ve ortam değişkenleri [`backend-node/README.md`](backend-node/README.md) dosyasında anlatılıyor.
+
+```bash
+cd backend-node && npm test   # backend testleri
+cd tablo && npm test          # arayüz ve tarafsızlık testleri
+```
+
+## API
+
+| Metot | Uç nokta | Açıklama |
+|---|---|---|
+| `GET` | `/health` | Sunucu durumu **ve** veri tazeliği (eşik aşılırsa `ok: false`) |
+| `GET` | `/api/ozet/yasama` | Dönem bazında teklif, kanunlaşma ve komisyon sayıları |
+| `GET` | `/api/ozet/oy` | Parti bazında oylama dağılımları |
+| `GET` | `/api/ozet/cesaret` | Söylem ile eylem arasındaki konu tutarlılığı |
+| `GET` | `/api/ozet/kanun-hikaye` | Bir kanun teklifinin aşamaları ve kayıt uyuşmazlıkları |
+| `GET` | `/api/milletvekili/liste` | Milletvekili sicili ve faaliyet geçmişi |
+| `GET` | `/api/yerel-yonetim/kararlar` | Belediye meclisi kararları ve oylama sonuçları |
+
+<details>
+<summary><b>Güvenlik</b></summary>
+
+<br>
+
+- **SSRF koruması** ([`kaynakIzin.ts`](backend-node/src/lib/kaynakIzin.ts)) şunları yapar:
+  - Yalnızca izinli `.gov.tr` alan adlarına erişim verir.
+  - RFC 1918 özel IP bloklarını, bulut metadata adreslerini ve localhost'u reddeder.
+  - Yönlendirme zincirindeki her adımı yeniden doğrular.
+- **Yönetim uçları** kapalı güvenli çalışır:
+  - `ADMIN_TOKEN` tanımlı değilse `/api/admin/*` uçları `503` döner.
+  - Token karşılaştırması `crypto.timingSafeEqual` ile yapılır.
+- **İstek sınırı ve devre kesici**, resmî sunuculara aşırı yük bindirilmesini önler.
+- **Kişisel veri minimizasyonu:** Gereksiz kişisel veri saklanmaz ve demografik tahmin yapılmaz. Bu kural [`kisiselVeri.test.ts`](backend-node/test/kisiselVeri.test.ts) ile denetlenir.
+
+</details>
+
+<details>
+<summary><b>Proje yapısı</b></summary>
+
+<br>
 
 ```text
-http://localhost:5180
+mizan/
+├── backend-node/            Fastify + TypeScript API
+│   ├── src/engines/         kaynak başına toplama motorları (73 belediye dahil)
+│   ├── src/lib/             SQLite, HTTP/SSRF, önbellek, Naive Bayes, PDF ayrıştırıcı
+│   ├── src/routes/          API uç noktaları
+│   ├── src/tools/           ETL, scraper, migrasyon, yedekleme
+│   ├── storage/             veritabanı + konu modeli (topic-model.json)
+│   └── test/                node:test testleri
+├── tablo/                   Vite ile sunulan çok sayfalı arayüz
+│   ├── ortak.js             içgörü cümleleri ve tarafsızlık kuralları
+│   └── test/                arayüz + tarafsızlık testleri
+├── docs/                    tanıtım sayfası (GitHub Pages) ve görseller
+└── deputy_master_list.json  17–28. dönem milletvekili ana sicili (6.156 kayıt)
 ```
 
-Geliştirme ortamında `/api` istekleri otomatik olarak `http://127.0.0.1:8000` adresine yönlendirilir.
+</details>
 
----
+## Yasal uyarı
 
-## **Testler**
+Mizan, kamuya açık resmî kayıtları kamu yararı amacıyla işler. Proje hiçbir siyasi parti, parlamento grubu, kamu kurumu ya da sivil toplum kuruluşuyla organik, finansal veya kurumsal bağ taşımaz. Kaynak kurumların kayıtlarında tespit edilen hata ve eksikler gizlenmez, kullanıcıya açıkça bildirilir.
 
-Backend testlerini çalıştırmak için:
+## Lisans
 
-```bash
-cd backend-node
-npm test
-```
-
-TypeScript derleme ve tip kontrolü:
-
-```bash
-npm run build
-```
-
-Arayüz testleri için:
-
-```bash
-cd tablo
-npm test
-```
-
----
-
-## **API Referansı**
-
-Mizan, analitik verileri Fastify tabanlı REST API üzerinden sunar.
-
-| Metot | Uç Nokta | Açıklama |
-|---|---|---|
-| `GET` | `/health` | Sistem ve veri güncelliği durumu |
-| `GET` | `/api/ozet/yasama` | Yasama dönemi, kanunlaşma ve komisyon istatistikleri |
-| `GET` | `/api/ozet/oy` | Parti bazlı oylama dağılımları |
-| `GET` | `/api/ozet/cesaret` | Söylem ve eylem konu tutarlılığı metriği |
-| `GET` | `/api/ozet/kanun-hikaye` | Kanun tekliflerinin aşamaları ve kayıt uyuşmazlıkları |
-| `GET` | `/api/milletvekili/liste` | Milletvekili sicili ve faaliyet geçmişi |
-| `GET` | `/api/yerel-yonetim/kararlar` | Belediye meclisi oylama sonuçları ve karar özetleri |
-
----
-
-## **Yasal Uyarı ve Sorumluluk Reddi**
-
-1. **Kamuya Açıklık:** Mizan, kamuya açık resmî kanunları, tutanakları, yargı kararlarını ve istatistikleri kamu yararı amacıyla işler.
-2. **Bağımsızlık:** Proje herhangi bir siyasi parti, parlamento grubu, kamu kurumu veya sivil toplum kuruluşuyla organik, finansal ya da kurumsal bağlantıya sahip değildir.
-3. **Veri Bütünlüğü:** Hesaplamalar nesnel algoritmalarla yürütülür. Kaynak kurumların kayıtlarında tespit edilen veri hataları ve eksiklikleri kullanıcıya açıkça bildirilir.
-
----
-
-## **Lisans**
-
-Mizan, [MIT Lisansı](LICENSE) altında açık kaynak olarak sunulmaktadır.
+[MIT](LICENSE)

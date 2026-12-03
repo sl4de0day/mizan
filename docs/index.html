@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizan — Türkiye siyasetini resmî kayıtlarla, tarafsız okumak</title>
+<meta name="description" content="TBMM, AYM, Resmî Gazete, TÜİK, YSK ve belediye kayıtlarını birleştiren, yorum yapmayan, açık kaynak bir kamu verisi platformu.">
+<meta property="og:title" content="Mizan">
+<meta property="og:description" content="Türkiye siyasetini resmî, doğrulanabilir kaynaklarla tarafsız karşılaştır.">
+<meta property="og:image" content="assets/banner.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111844'/%3E%3Cpath d='M6 22h20M16 7v15M9 12h14M9 12l-3 6h6zM23 12l-3 6h6z' stroke='%23eae0cf' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#111844; --indigo:#4b5694; --steel:#7288ae; --cream:#eae0cf; --paper:#f6f1e7; --white:#fff;
+  --ink:var(--navy); --muted:#4b5694; --line:rgba(17,24,68,.16);
+  --display:'Fjalla One',Impact,'Arial Narrow',sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.005em;line-height:1.02}
+h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin:.35em 0 .4em}
+.lede{font-size:1.15rem;max-width:58ch;color:#2a3266}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.45rem;text-decoration:none}
+.brand svg{width:26px;height:26px}
+.nav nav{display:flex;gap:26px;align-items:center;font-size:.9rem;font-weight:500}
+.nav nav a{text-decoration:none;color:#2a3266}
+.nav nav a:hover{color:var(--navy)}
+.gh{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--navy);color:var(--cream)!important;font-weight:600}
+.gh:hover{background:var(--indigo)}
+@media (max-width:760px){.nav nav a:not(.gh){display:none}}
+
+/* hero */
+.hero{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+.hero .wrap{padding-top:88px;padding-bottom:0;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
+.hero .eyebrow{color:var(--steel)}
+.hero h1{font-size:clamp(5rem,13vw,10.5rem);line-height:.86;margin:.12em 0 .14em;color:var(--white)}
+.hero p.tag{font-size:clamp(1.15rem,1.8vw,1.4rem);max-width:30ch;color:var(--cream);line-height:1.45}
+.hero p.tag b{color:var(--white);font-weight:600}
+.cta{display:flex;gap:12px;margin:34px 0 88px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;font-weight:600;text-decoration:none;font-size:.98rem;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .15s}
+.btn-light{background:var(--cream);color:var(--navy)}
+.btn-light:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--steel)}
+.btn-line{border:1px solid rgba(234,224,207,.4);color:var(--cream)}
+.btn-line:hover{border-color:var(--cream);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.shot{position:relative;align-self:end;transform:translateY(0)}
+.frame{background:var(--white);border:1px solid rgba(234,224,207,.25);box-shadow:0 30px 80px rgba(0,0,0,.45);transform-origin:bottom center}
+.frame .bar{height:30px;background:#e9e4da;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #d6cfc1}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#c9c0b0}
+.frame .bar span{margin-left:12px;font-family:var(--mono);font-size:.68rem;color:#7a7364}
+.hero .scale{position:absolute;right:-60px;top:40px;width:520px;opacity:.07;pointer-events:none}
+
+/* stats */
+.stats{background:var(--cream);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 24px 30px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,4vw,3.4rem);line-height:1}
+.stat span{font-size:.9rem;color:#2a3266}
+@media (max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}}
+
+section{padding:120px 0}
+
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px;border-top:2px solid var(--navy)}
+.q{padding:28px 26px 30px 0;border-right:1px solid var(--line)}
+.q+.q{padding-left:26px}
+.q:last-child{border-right:0}
+.q .n{font-family:var(--mono);font-size:.75rem;color:var(--indigo)}
+.q h3{font-size:1.7rem;margin:12px 0 10px}
+.q p{color:#2a3266;font-size:.98rem}
+.q code{font-family:var(--mono);font-size:.8rem;background:var(--cream);padding:2px 6px}
+@media (max-width:860px){.qs{grid-template-columns:1fr}.q,.q+.q{padding:26px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* pipeline */
+.dark{background:var(--navy);color:var(--cream)}
+.dark .eyebrow{color:var(--steel)}
+.dark .lede{color:var(--cream);opacity:.85}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);margin-top:60px;position:relative}
+.step{padding:0 18px 0 0;position:relative}
+.step .dot{width:14px;height:14px;background:var(--cream);margin-bottom:26px;position:relative;z-index:1}
+.step:nth-child(4) .dot{border-radius:50%}
+.pipe::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:linear-gradient(90deg,var(--steel),var(--cream));transform-origin:left;transform:scaleX(var(--p,0));transition:transform 1.4s var(--ease)}
+.pipe.in{--p:1}
+.step h3{font-size:1.5rem;color:var(--white);margin-bottom:10px}
+.step p{font-size:.9rem;opacity:.8;line-height:1.55}
+.step .m{display:block;margin-top:12px;font-family:var(--mono);font-size:.7rem;color:var(--steel)}
+@media (max-width:900px){.pipe{grid-template-columns:1fr;gap:34px}.pipe::before{display:none}}
+
+/* contract */
+.contract{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px;align-items:start}
+.rules{list-style:none;padding:0;border-top:2px solid var(--navy)}
+.rules li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rules .k{font-family:var(--mono);font-size:.8rem;color:var(--indigo);padding-top:4px}
+.rules b{font-family:var(--display);font-weight:400;font-size:1.3rem;display:block;margin-bottom:4px}
+.rules p{font-size:.95rem;color:#2a3266}
+.lab{background:var(--white);border:1px solid var(--line);box-shadow:0 1px 2px rgba(17,24,68,.08),0 18px 44px rgba(17,24,68,.12);position:sticky;top:88px}
+.lab-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--navy);color:var(--cream)}
+.lab-h .eyebrow{color:var(--steel)}
+.lab-h .st{font-family:var(--mono);font-size:.72rem;padding:4px 9px;background:#2c8a5a;color:#fff;transition:background-color .2s}
+.lab-h .st.bad{background:#c2412d}
+.lab-b{padding:20px 18px}
+.lab label{font-size:.82rem;font-weight:600;display:block;margin-bottom:8px}
+.lab textarea{width:100%;min-height:96px;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--steel);background:var(--paper);color:var(--ink);resize:vertical}
+.lab textarea:focus{outline:2px solid var(--indigo);outline-offset:-1px}
+.out{margin-top:14px;font-size:1rem;line-height:1.7;min-height:3.4em;padding:12px 14px;background:var(--paper);border-left:3px solid var(--steel)}
+.out mark{background:#f6d4cc;color:#8c2414;padding:1px 3px;text-decoration:underline wavy #c2412d;text-underline-offset:3px}
+.hits{margin-top:10px;font-family:var(--mono);font-size:.74rem;color:#8c2414;min-height:1.2em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:inherit;font-size:.8rem;padding:6px 10px;border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--indigo)}
+.swap{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.swap p.s{font-size:1rem;line-height:1.65;min-height:3.3em;transition:opacity .18s}
+.swap p.s.fade{opacity:0}
+.swap .p{font-weight:600;padding:0 4px;color:#fff}
+.pa{background:#4b5694}.pb{background:#b5651d}
+.swap button.btn{margin-top:12px;background:var(--navy);color:var(--cream);border:0;cursor:pointer;font-family:inherit;padding:10px 16px;font-size:.88rem}
+.swap button.btn:hover{background:var(--indigo)}
+.note{font-size:.78rem;color:var(--muted);margin-top:10px}
+@media (max-width:960px){.contract{grid-template-columns:1fr}.lab{position:static}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:52px}
+.gal figure{margin:0}
+.gal .frame{box-shadow:0 1px 2px rgba(17,24,68,.08),0 24px 60px rgba(17,24,68,.16);border-color:var(--line)}
+.gal figcaption{margin-top:12px;font-size:.9rem;color:#2a3266}
+.gal figcaption b{font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--navy);margin-right:8px}
+.gal .stack{display:grid;gap:22px}
+@media (max-width:860px){.gal{grid-template-columns:1fr}}
+
+/* sources */
+.src{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:2px solid var(--navy)}
+.src div{padding:24px 22px 26px 0;border-bottom:1px solid var(--line)}
+.src div:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid var(--line)}
+.src b{font-family:var(--display);font-weight:400;font-size:1.45rem;display:block}
+.src span{font-size:.9rem;color:#2a3266}
+@media (max-width:760px){.src{grid-template-columns:1fr}.src div:not(:nth-child(3n+1)){padding-left:0;border-left:0}}
+
+/* run */
+.run{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+pre{background:#0b1030;color:#dfe4f5;font-family:var(--mono);font-size:.86rem;line-height:1.75;padding:24px 26px;overflow-x:auto;position:relative}
+pre .c{color:#7288ae}
+pre .p{color:#eae0cf}
+.copy{position:absolute;top:12px;right:12px;font:inherit;font-family:var(--body);font-size:.75rem;background:rgba(234,224,207,.12);color:var(--cream);border:1px solid rgba(234,224,207,.25);padding:5px 10px;cursor:pointer}
+.copy:hover{background:rgba(234,224,207,.22)}
+@media (max-width:860px){.run{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:var(--cream);padding:56px 0 44px;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+footer p{max-width:62ch;opacity:.75}
+footer a{color:var(--cream)}
+
+/* entrance */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.hero .rv{transition-duration:1s}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.36s}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:0}.cta{margin-bottom:48px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Mizan ana sayfa">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#111844"/><path d="M6 23h20M16 7v16M8 12h16M8 12l-3 6h6zM24 12l-3 6h6z" stroke="#eae0cf" stroke-width="1.6" fill="none"/></svg>
+      Mizan
+    </a>
+    <nav aria-label="Bölümler">
+      <a href="#ne">Ne yapar</a>
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#sozlesme">Tarafsızlık</a>
+      <a href="#calistir">Kurulum</a>
+      <a class="gh" href="https://github.com/sl4de0day/mizan">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <svg class="scale" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 180h160M100 20v160M40 60h120M40 60l-24 50h48zM160 60l-24 50h48z" stroke="#eae0cf" stroke-width="2" fill="none"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow rv">Açık kaynak · Kamu verisi · MIT</div>
+      <h1 class="rv d1">Mizan</h1>
+      <p class="tag rv d2">Türkiye siyasetini <b>resmî, doğrulanabilir kaynaklarla</b> tarafsız karşılaştır.</p>
+      <div class="cta rv d3">
+        <a class="btn btn-light" href="https://github.com/sl4de0day/mizan">Kaynağı incele →</a>
+        <a class="btn btn-line" href="#sozlesme">Tarafsızlığı dene</a>
+      </div>
+    </div>
+    <div class="shot rv d4">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><span>localhost:5180 / kanun</span></div>
+        <img src="assets/ekran-kanun.png" alt="Türk Kızılay Kanunu teklifinin imza ve komisyon aşamalarını gösteren Mizan ekranı" width="1440" height="900">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b class="num" data-to="6">6</b><span>resmî kaynak, tek veritabanı</span></div>
+    <div class="stat"><b class="num" data-to="6156" data-fmt>6.156</b><span>vekil kaydı · 17–28. dönem</span></div>
+    <div class="stat"><b class="num" data-to="73">73</b><span>il belediyesi meclis kararı</span></div>
+    <div class="stat"><b>0</b><span>LLM bağımlılığı — aynı girdi, aynı sonuç</span></div>
+  </div>
+</div>
+
+<section id="ne">
+  <div class="wrap">
+    <div class="eyebrow rv">Ne yapar</div>
+    <h2 class="rv d1">Soruyu sor,<br>kaydı gör.</h2>
+    <p class="lede rv d2">Mizan yorum yazmaz. Bir sorunun cevabını, o cevabı üreten resmî kayda kadar izlenebilir sayılarla verir.</p>
+    <div class="qs">
+      <div class="q rv"><span class="n">01 · vekil</span><h3>Bir vekil nasıl oy verdi?</h3><p>Basılmış oylama cetvelleri PDF'ten ayrıştırılır, her oy vekilin sicil kaydına bağlanır.</p></div>
+      <div class="q rv d1"><span class="n">02 · parti</span><h3>Bir parti neyi konuşuyor?</h3><p>Önerge, teklif ve konuşmalar konuya göre sınıflandırılır. Her partinin gündeminin yüzde kaçı hangi konuya gidiyor, yan yana görülür.</p></div>
+      <div class="q rv d2"><span class="n">03 · kanun</span><h3>Bir kanun nereden geçti?</h3><p>Teklif, imzalar, komisyon, Genel Kurul ve Resmî Gazete. Kayıtlar arasında uyuşmazlık varsa saklanmaz, işaretlenir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="nasil" class="dark">
+  <div class="wrap">
+    <div class="eyebrow rv">Nasıl çalışır</div>
+    <h2 class="rv d1">Kaynaktan ekrana,<br>beş durak.</h2>
+    <p class="lede rv d2">Her adımda veri doğrulanır. Bir şey bozulursa sistem sessizce devam etmez: <code style="font-family:var(--mono);font-size:.9em">/health</code> uç noktası veri bayatladığında bile alarm verir.</p>
+    <div class="pipe" id="pipe">
+      <div class="step"><div class="dot"></div><h3>Topla</h3><p>TBMM, AYM, Resmî Gazete, TÜİK, YSK ve belediyelerden.</p><span class="m">engines/*.ts</span></div>
+      <div class="step"><div class="dot"></div><h3>Koru</h3><p>Yalnız izinli <code>.gov.tr</code> adresleri. SSRF koruması, istek sınırı ve devre kesici.</p><span class="m">kaynakIzin.ts</span></div>
+      <div class="step"><div class="dot"></div><h3>İşle</h3><p>Türkçe normalleştirme ve çevrimdışı Naive Bayes ile konu sınıflandırma.</p><span class="m">nb.ts · taxonomy.ts</span></div>
+      <div class="step"><div class="dot"></div><h3>Sakla</h3><p>SQLite WAL. Değişmezlik kuralları ve anakronizm koruması.</p><span class="m">db.ts</span></div>
+      <div class="step"><div class="dot"></div><h3>Göster</h3><p>Fastify API ve SVG grafikli, sade bir arayüz.</p><span class="m">routes/ · tablo/</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sozlesme">
+  <div class="wrap">
+    <div class="eyebrow rv">Tarafsızlık sözleşmesi</div>
+    <h2 class="rv d1">Tarafsızlık bir niyet değil,<br>bir test.</h2>
+    <p class="lede rv d2">Arayüzdeki her cümle kod tarafından üretilir ve her derlemede denetlenir. Bir kural bozulursa testler kırılır, cümle yayına çıkmaz.</p>
+    <div class="contract">
+      <ul class="rules">
+        <li class="rv"><span class="k">T1</span><div><b>Eşdeğişim</b><p>İki partinin adı verideki yerlerini değiştirirse cümlede de değiştirir. Hiçbir parti adı koda gömülü değildir.</p></div></li>
+        <li class="rv"><span class="k">T2</span><div><b>Yön iddiası yok</b><p>Dönemler karşılaştırılırken "arttı" ya da "geriledi" denmez. Sayılar çıplak hâlde yan yana konur.</p></div></li>
+        <li class="rv"><span class="k">T3</span><div><b>Yasaklı kalıplar</b><p>Nedensellik ve değer yargısı bildiren 27 kalıp (<i>çünkü, sayesinde, başarılı, maalesef…</i>) otomatik olarak reddedilir.</p></div></li>
+        <li class="rv"><span class="k">T4</span><div><b>Suskunluk</b><p>Örneklem güven eşiğinin altındaysa cümle üretilmez. Sistem tahmin etmek yerine susar.</p></div></li>
+        <li class="rv"><span class="k">KZ</span><div><b>Kanıt zinciri</b><p>Resmî kayıtlar birbirini tutmuyorsa fark gizlenmez, kullanıcıya açıkça gösterilir.</p></div></li>
+      </ul>
+
+      <div class="lab rv d2" aria-labelledby="lab-t">
+        <div class="lab-h"><span class="eyebrow" id="lab-t">Canlı denetçi · T3 + T1</span><span class="st" id="st">temiz</span></div>
+        <div class="lab-b">
+          <label for="cumle">Bir içgörü cümlesi yaz. Mizan'ın yasaklı kalıp listesi onu denetlesin.</label>
+          <textarea id="cumle" spellcheck="false">A Partisi bu dönemde 42 teklif verdi; bunların 9'u kanunlaştı.</textarea>
+          <div class="out" id="out" aria-live="polite"></div>
+          <div class="hits" id="hits"></div>
+          <div class="chips" aria-label="Örnek cümleler">
+            <button class="chip" type="button" data-s="A Partisi sayesinde ekonomi teklifleri başarılı oldu.">Değer yargılı</button>
+            <button class="chip" type="button" data-s="Teklif sayısı düştü, çünkü B Partisi maalesef yetersiz kaldı.">Nedensel</button>
+            <button class="chip" type="button" data-s="A Partisi bu dönemde 42 teklif verdi; bunların 9'u kanunlaştı.">Temiz</button>
+          </div>
+
+          <div class="swap">
+            <label>T1 · Eşdeğişim: veriyi takas et, cümle de takas olsun</label>
+            <p class="s" id="swap"></p>
+            <button class="btn" type="button" id="swapBtn">A ↔ B takas et</button>
+            <p class="note">Örnek sayılar temsilîdir. Kalıp listesi <code>tablo/test/icgoru.test.js</code> dosyasından birebir alınmıştır.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">Arayüz</div>
+    <h2 class="rv d1">Sade ekranlar,<br>kaynağı belli sayılar.</h2>
+    <div class="gal">
+      <figure class="rv">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>/ karsilastir</span></div><img src="assets/ekran-karsilastir.png" alt="İki partinin açık oylama ve kanunlaşma sayılarını yan yana gösteren ekran" loading="lazy" width="1440" height="900"></div>
+        <figcaption><b>Partileri karşılaştır</b>Açık oylamada ret payı ve kanunlaşma, her çubuğun altında ölçek notuyla.</figcaption>
+      </figure>
+      <div class="stack">
+        <figure class="rv d1">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>/ vekil</span></div><img src="assets/ekran-vekil.png" alt="Milletvekili listesi ekranı" loading="lazy" width="1440" height="900"></div>
+          <figcaption><b>Vekiller</b>17–28. dönem sicili, önergeler ve oylar.</figcaption>
+        </figure>
+        <figure class="rv d2">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>/</span></div><img src="assets/ekran-anasayfa.png" alt="Mizan ana sayfası" loading="lazy" width="1440" height="900"></div>
+          <figcaption><b>Ana sayfa</b>Konuya göre arama ve günün veri olgusu.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">Veri kaynakları</div>
+    <h2 class="rv d1">Yalnız resmî kayıt.</h2>
+    <div class="src">
+      <div class="rv"><b>TBMM</b><span>Kanun teklifleri, soru önergeleri, tutanaklar, oylama cetvelleri</span></div>
+      <div class="rv d1"><b>Anayasa Mahkemesi</b><span>Norm denetimi ve parti kapatma kararları</span></div>
+      <div class="rv d2"><b>Resmî Gazete</b><span>Mevzuat ilanları</span></div>
+      <div class="rv"><b>TÜİK</b><span>Sosyo-ekonomik istatistik bültenleri</span></div>
+      <div class="rv d1"><b>YSK</b><span>Seçim sonuçları ve sandalye dağılımları</span></div>
+      <div class="rv d2"><b>Belediyeler</b><span>73 ilin meclis tutanakları ve kararları</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="calistir" class="dark">
+  <div class="wrap run">
+    <div>
+      <div class="eyebrow rv">Kendi makinende</div>
+      <h2 class="rv d1">Dört komut,<br>bir platform.</h2>
+      <p class="lede rv d2">Node.js 22.5+ yeterli. Ek veritabanı sunucusu, API anahtarı ya da bulut hesabı gerekmez. İlk ETL çalıştırması 28. dönemin kayıtlarını doğrudan TBMM'den çeker.</p>
+    </div>
+    <pre class="rv d2" id="code"><button class="copy" type="button" id="copy">Kopyala</button><span class="c"># API → :8000</span>
+<span class="p">git clone</span> https://github.com/sl4de0day/mizan.git
+<span class="p">cd</span> mizan/backend-node && <span class="p">npm</span> install
+<span class="p">npm run</span> etl -- backfill --donem 28
+<span class="p">npm run</span> dev
+
+<span class="c"># Arayüz → :5180 (yeni terminal)</span>
+<span class="p">cd</span> mizan/tablo && <span class="p">npm</span> install && <span class="p">npm run</span> dev</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#" style="color:var(--cream)">Mizan</a>
+      <p style="margin-top:10px">Mizan hiçbir siyasi parti, kamu kurumu ya da sivil toplum kuruluşuyla organik, finansal veya kurumsal bağ taşımaz. Kaynak kurumların kayıtlarında tespit edilen hatalar gizlenmez, açıkça bildirilir.</p>
+    </div>
+    <div style="text-align:right">
+      <p><a href="https://github.com/sl4de0day/mizan">github.com/sl4de0day/mizan</a></p>
+      <p style="margin-top:6px">MIT Lisansı</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// T3 — kalıp listesi tablo/test/icgoru.test.js YASAK dizisinden birebir
+const YASAK = [
+  /\bçünkü\b/i, /\bnedeniyle\b/i, /\bsayesinde\b/i, /\byüzünden\b/i, /\bdolayısıyla\b/i,
+  /\bbu nedenle\b/i, /\bbu yüzden\b/i, /\bdemek ki\b/i, /gösteriyor ki/i,
+  /\bbaşarılı\b/i, /\bbaşarısız\b/i, /\betkili\b/i, /\betkisiz\b/i, /\bverimli\b/i, /\byetersiz\b/i,
+  /\bsamimi\b/i, /\btutarsız\b/i, /\bçelişki/i, /\ben iyi\b/i, /\ben kötü\b/i, /\bbelirgin\b/i,
+  /\brağmen\b/i, /\boysa\b/i, /\baslında\b/i, /\bgerçekte\b/i, /\bmaalesef\b/i, /\bne yazık ki\b/i,
+];
+// JS \b Türkçe harfleri tanımaz; denetçi için harf sınırını Unicode ile yeniden kur
+const L = '\\p{L}';
+const UYARLA = YASAK.map(r => new RegExp(r.source.replace(/^\\b/, `(?<!${L})`).replace(/\\b$/, `(?!${L})`), 'giu'));
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const ta = document.getElementById('cumle'), out = document.getElementById('out'),
+      hits = document.getElementById('hits'), st = document.getElementById('st');
+function denetle(){
+  const s = ta.value;
+  const araliklar = [];
+  UYARLA.forEach(re => { re.lastIndex = 0; let m; while ((m = re.exec(s))) { araliklar.push([m.index, m.index + m[0].length]); if (!m[0].length) re.lastIndex++; } });
+  araliklar.sort((a,b) => a[0]-b[0]);
+  let html = '', i = 0; const bulunan = [];
+  for (const [a,b] of araliklar) { if (a < i) continue; html += esc(s.slice(i,a)) + '<mark>' + esc(s.slice(a,b)) + '</mark>'; bulunan.push(s.slice(a,b).toLowerCase()); i = b; }
+  html += esc(s.slice(i));
+  out.innerHTML = html || '<span style="opacity:.5">…</span>';
+  const kirli = bulunan.length > 0;
+  st.textContent = kirli ? `${bulunan.length} ihlal` : 'temiz';
+  st.classList.toggle('bad', kirli);
+  hits.textContent = kirli ? 'T3 ihlali: ' + [...new Set(bulunan)].map(x => `"${x}"`).join(', ') + ' → cümle yayımlanmaz' : '';
+}
+ta.addEventListener('input', denetle);
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { ta.value = c.dataset.s; denetle(); ta.focus(); }));
+denetle();
+
+// T1 — ortak.js icgoruYasama şablonunun sadeleştirilmiş hâli; parti adı argmax'tan gelir
+let veri = { donem: 28, toplam_kanunlasti: 120, partiler: [
+  { parti: 'A Partisi', cls: 'pa', toplam: 412, kanunlasti: 88, komisyonda: 301 },
+  { parti: 'B Partisi', cls: 'pb', toplam: 1035, kanunlasti: 6, komisyonda: 1012 },
+]};
+const nf = n => n.toLocaleString('tr-TR');
+const etiket = r => `<span class="p ${r.cls}">${r.parti}</span>`;
+function cumle(j, ad){
+  const me = j.partiler.find(r => r.parti === ad);
+  const lider = j.partiler.reduce((a,b) => b.kanunlasti > a.kanunlasti ? b : a);
+  return `${etiket(me)} <b>${nf(me.toplam)}</b> kanun teklifi verdi; <b>${nf(me.kanunlasti)}</b> tanesi kanunlaştı, <b>${nf(me.komisyonda)}</b> tanesi komisyonda bekliyor. ${j.donem}. dönemde kanunlaşan <b>${nf(j.toplam_kanunlasti)}</b> teklifin <b>${nf(lider.kanunlasti)}</b> tanesi ${etiket(lider)} imzalı.`;
+}
+const sw = document.getElementById('swap');
+let odak = 'B Partisi';
+sw.innerHTML = cumle(veri, odak);
+document.getElementById('swapBtn').addEventListener('click', () => {
+  const [a,b] = veri.partiler;
+  veri = { ...veri, partiler: [{...a, parti:b.parti, cls:b.cls}, {...b, parti:a.parti, cls:a.cls}] };
+  odak = odak === 'A Partisi' ? 'B Partisi' : 'A Partisi';
+  sw.classList.add('fade');
+  setTimeout(() => { sw.innerHTML = cumle(veri, odak); sw.classList.remove('fade'); }, 180);
+});
+
+// kopyala
+document.getElementById('copy').addEventListener('click', e => {
+  const t = [...document.getElementById('code').childNodes].filter(n => n.id !== 'copy').map(n => n.textContent).join('').trim();
+  navigator.clipboard.writeText(t).then(() => { e.target.textContent = 'Kopyalandı'; setTimeout(() => e.target.textContent = 'Kopyala', 1600); });
+});
+
+// giriş animasyonları + sayaçlar
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+}), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv, #pipe').forEach(el => io.observe(el));
+requestAnimationFrame(() => document.querySelectorAll('.hero .rv').forEach(el => el.classList.add('in')));
+
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sayac = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || azHareket) return; sayac.unobserve(e.target);
+  const el = e.target, hedef = +el.dataset.to, t0 = performance.now(), sure = 1100;
+  const adim = t => { const p = Math.min(1, (t - t0) / sure), v = Math.round(hedef * (1 - Math.pow(1 - p, 3)));
+    el.textContent = nf(v); if (p < 1) requestAnimationFrame(adim); };
+  requestAnimationFrame(adim);
+}), { threshold: .6 });
+document.querySelectorAll('[data-to]').forEach(el => sayac.observe(el));
+</script>
+</body>
+</html>

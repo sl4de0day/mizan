@@ -1,4 +1,6 @@
 import Fastify from 'fastify';
+import { pathToFileURL } from 'node:url';
+import { resolve as resolvePath } from 'node:path';
 import cors from '@fastify/cors';
 import { getLogger } from './lib/logger.js';
 import { getDb, adminCalismaBaslat, adminCalismaBitir } from './lib/db.js';
@@ -169,7 +171,7 @@ async function gecikmisIseKostur(): Promise<void> {
   }
 }
 
-const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop() ?? '');
+const isMain = !!process.argv[1] && import.meta.url === pathToFileURL(resolvePath(process.argv[1])).href;
 if (isMain) {
   const app = await buildApp();
   const port = Number(process.env.PORT ?? 8000);

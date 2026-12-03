@@ -1,3 +1,5 @@
+import { pathToFileURL } from 'node:url';
+import { resolve as resolvePath } from 'node:path';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import * as cheerio from 'cheerio';
@@ -587,7 +589,7 @@ function parseArgs(argv: string[]): { mode: Mode; donem: string | null } {
   return { mode, donem };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolvePath(process.argv[1])).href) {
   const { mode, donem } = parseArgs(process.argv.slice(2));
   run(mode, donem).catch((e) => {
     logger.error((e as Error).message);
