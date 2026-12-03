@@ -1,18 +1,29 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stil.css">
 <style>
-*{margin:0;box-sizing:border-box}
-body{width:1280px;height:400px;background:#111844;color:#eae0cf;font-family:Inter,sans-serif;position:relative;overflow:hidden}
-.g{position:absolute;inset:0;background-image:linear-gradient(rgba(234,224,207,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(234,224,207,.05) 1px,transparent 1px);background-size:40px 40px}
-.t{position:absolute;left:72px;top:54px}
-.e{font-family:'JetBrains Mono';font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7288ae}
-h1{font-family:"Fjalla One";font-weight:400;font-size:170px;line-height:.9;color:#fff;margin:26px 0 18px}
-p{font-size:27px;color:#eae0cf;max-width:640px;line-height:1.35}
-p b{color:#fff;font-weight:500}
-svg{position:absolute;right:86px;top:40px;width:290px;height:290px}
-.src{position:absolute;right:72px;bottom:28px;font-family:'JetBrains Mono';font-size:13px;letter-spacing:.12em;color:#7288ae}
-</style></head><body><div class="g"></div>
-<div class="t"><div class="e">Açık kaynak · Kamu verisi</div><h1>Mizan</h1><p>Türkiye siyasetini <b>resmî, doğrulanabilir kaynaklarla</b> tarafsız karşılaştır.</p></div>
-<svg viewBox="0 0 200 200"><g stroke="#eae0cf" stroke-width="2.2" fill="none" opacity=".9"><path d="M30 182h140M100 22v160M44 58h112"/><circle cx="100" cy="22" r="5" fill="#eae0cf"/><path d="M44 58l-26 54M44 58l26 54M14 112h60"/><path d="M156 58l-26 54M156 58l26 54M126 112h60"/><path d="M14 112q30 22 60 0M126 112q30 22 60 0" stroke="#7288ae"/></g></svg>
-<div class="src">TBMM · AYM · RESMÎ GAZETE · TÜİK · YSK · BELEDİYELER</div>
+body{margin:0;width:1280px;height:400px;background:var(--paper);color:var(--ink);font-family:var(--sans);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.t{position:absolute;left:64px;bottom:58px}
+.e{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:var(--petrol)}
+h1{font-family:var(--serif);font-weight:700;font-size:168px;line-height:.86;letter-spacing:-.02em;margin:18px 0 20px}
+p{font-size:23px;max-width:560px;color:var(--ink-2);margin:0}
+p b{color:var(--ink)}
+.ust{position:absolute;left:64px;top:44px;display:flex;gap:14px;align-items:center;font-size:19px}
+.src{position:absolute;right:64px;top:44px;display:flex;gap:8px}
+.src span{border:1px solid var(--line);padding:6px 12px;font-size:16px;color:var(--petrol-ink)}
+.kart{position:absolute;right:64px;bottom:58px;width:380px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card);padding:18px 20px}
+.kart .k{font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--petrol)}
+.kart .s{font-size:22px;margin:6px 0 12px}
+.r{display:grid;grid-template-columns:70px 1fr 48px;gap:10px;align-items:center;font-size:16px;margin-top:8px}
+.tr{height:11px;background:var(--line-2);opacity:.35;position:relative}
+.tr i{position:absolute;inset:0 auto 0 0;background:var(--petrol)}
+</style></head><body>
+<div class="ust"><span class="e">Mizan'da cevabı var</span><span>Bir vekil nasıl oy verdi?</span></div>
+<div class="src"><span>TBMM</span><span>AYM</span><span>Resmî Gazete</span><span>TÜİK</span><span>YSK</span><span>Belediyeler</span></div>
+<div class="t"><h1>Mizan</h1><p>Türkiye siyasetini <b>resmî, doğrulanabilir kaynaklarla</b> tarafsız karşılaştır.</p></div>
+<div class="kart"><div class="k">Tek veritabanı</div><div class="s">Resmî kayıttan, yorumsuz</div>
+<div class="r"><b style="font-size:26px">6.156</b><span style="grid-column:2/4">vekil kaydı · 17–28. dönem</span></div>
+<div class="r"><b style="font-size:26px">73</b><span style="grid-column:2/4">il belediyesinin meclis kararları</span></div>
+<div class="r"><b style="font-size:26px">0</b><span style="grid-column:2/4">LLM bağımlılığı — aynı girdi, aynı sonuç</span></div>
+</div>
 </body></html>
