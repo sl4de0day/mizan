@@ -26,10 +26,6 @@
 
 Mizan yorum yapmaz. Ürettiği her cümle, testlerle zorunlu tutulan bir **tarafsızlık sözleşmesine** uyar. Veri yetersiz olduğunda tahmin üretmez, bilerek susar.
 
-<p align="center">
-  <img src="docs/assets/ekran-kanun.png" alt="Bir kanunun hikâyesi: imzalar, komisyon ve Genel Kurul" width="88%">
-</p>
-
 ## Neler yapabilirsiniz
 
 <table>
@@ -62,11 +58,6 @@ Teklifi kimin verdiğini, kaç imza topladığını ve Genel Kurul'da kimin nas�
 </td>
 </tr>
 </table>
-
-<p align="center">
-  <img src="docs/assets/ekran-karsilastir.png" alt="Partileri karşılaştır" width="49%">
-  <img src="docs/assets/ekran-vekil.png" alt="İl bazında vekillerin oy dağılımı" width="49%">
-</p>
 
 ## Veri kaynakları
 
